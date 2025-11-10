@@ -1,0 +1,37 @@
+name: Train Rasa Model
+
+on:
+  workflow_dispatch:  # Manual trigger
+  push:
+    paths:
+      - 'data/**'
+      - 'config.yml'
+      - 'domain.yml'
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Train Rasa model
+        run: |
+          docker run --rm \
+            -v $(pwd):/app \
+            rasa/rasa:3.6.21-full \
+            train
+
+      - name: Upload model artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: rasa-model-${{ github.sha }}
+          path: models/*.tar.gz
+          retention-days: 30
+
+      - name: Create release (if tag)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v1
+        with:
+          files: models/*.tar.gz

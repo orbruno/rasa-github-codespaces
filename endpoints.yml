@@ -1,0 +1,12 @@
+# This file contains the different endpoints your bot can use.
+
+# Action server endpoint
+# Uncomment when using custom actions
+# action_endpoint:
+#   url: "http://localhost:5055/webhook"
+
+# Tracker store (for conversation history)
+# tracker_store:
+#   type: sql
+#   dialect: "sqlite"
+#   db: "rasa.db"

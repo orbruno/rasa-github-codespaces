@@ -1,0 +1,41 @@
+{
+  "name": "Rasa Development Environment",
+  "image": "rasa/rasa:3.6.21-full",
+
+  "postCreateCommand": "rasa --version && echo '✅ Rasa environment ready!'",
+
+  "forwardPorts": [5005, 5055],
+
+  "portsAttributes": {
+    "5005": {
+      "label": "Rasa Server",
+      "onAutoForward": "notify"
+    },
+    "5055": {
+      "label": "Rasa Actions Server",
+      "onAutoForward": "notify"
+    }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-toolsai.jupyter"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/opt/venv/bin/python",
+        "python.linting.enabled": true,
+        "python.linting.pylintEnabled": true,
+        "editor.formatOnSave": true
+      }
+    }
+  },
+
+  "remoteUser": "root",
+
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {}
+  }
+}
